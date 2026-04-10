@@ -1,0 +1,33 @@
+{
+  "data_releases_folder_id": "syn7844529",
+  "releases": {
+    "Release 04.0-public": "syn51060675",
+    "Release 04.1-public": "syn13247707",
+    "Release 05.0-public": "syn17112456",
+    "Release 06.0-public": "syn51060677",
+    "Release 06.1-public": "syn51060678",
+    "Release 06.2-public": "syn20333031",
+    "Release 07.0-public": "syn21551261",
+    "Release 08.0-public": "syn51060679",
+    "Release 08.1-public": "syn22228642",
+    "Release 09.0-public": "syn51060680",
+    "Release 09.1-public": "syn24179657",
+    "Release 10.0-public": "syn51060681",
+    "Release 10.1-public": "syn25895958",
+    "Release 11.0-public": "syn51060682",
+    "Release 11.1-public": "syn26706564",
+    "Release 12.0-public": "syn52296125",
+    "Release 12.1-public": "syn32309524",
+    "Release 13.0-public": "syn50678294",
+    "Release 13.1-public": "syn51355584",
+    "Release 14.0-public": "syn52433756",
+    "Release 14.1-public": "syn52918985",
+    "Release 15.0-public": "syn53210170",
+    "Release 15.1-public": "syn55234548",
+    "Release 16.0-public": "syn61512346",
+    "Release 16.1-public": "syn63645356",
+    "Release 17.0-public": "syn64501552",
+    "Release 18.0-public": "syn68719152",
+    "Release 19.0-public": "syn72382128"
+  }
+}
