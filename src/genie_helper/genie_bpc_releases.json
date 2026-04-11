@@ -1,0 +1,20 @@
+{
+  "data_releases_folder_id": "syn27056700",
+  "releases": {
+    "BrCa": {
+      "1.0-public": "syn71825332"
+    },
+    "CRC": {
+      "2.0-public": "syn30991637"
+    },
+    "NSCLC": {
+      "2.0-public": "syn27056697"
+    },
+    "PANC": {
+      "1.0-public": "syn72666404"
+    },
+    "Prostate": {
+      "1.0-public": "syn73719283"
+    }
+  }
+}

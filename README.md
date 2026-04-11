@@ -2,6 +2,10 @@
 
 A Python package for downloading [AACR Project GENIE](https://www.aacr.org/professionals/research/aacr-project-genie/) data from [Synapse](https://www.synapse.org/).
 
+Supports two datasets:
+- **GENIE** — genomic data (mutations, CNA, structural variants, TMB)
+- **GENIE BPC** — Biopharma Collaborative with detailed clinical data by cancer type
+
 ## Setup
 
 ### 1. Install
@@ -27,48 +31,63 @@ GENIE_DATA_DIR=$HOME/data/genie
 
 `GENIE_DATA_DIR` is where downloaded data will be stored. Shell variables like `$HOME` are expanded automatically.
 
+Data is organized as:
+```
+$GENIE_DATA_DIR/
+  genie/
+    19.0-public/
+  genie-bpc/
+    NSCLC/
+      2.0-public/
+    CRC/
+      2.0-public/
+```
+
 ## Usage
 
-### List available releases
+### GENIE
 
 ```python
-from genie_helper.client import list_releases
+from genie_helper.client import get_synapse_client, genie_list_releases, genie_list_release_files, genie_download_release
 
-releases = list_releases()
-print(releases)
-```
+# List available releases (no auth needed)
+releases = genie_list_releases()
 
-### List files in a release
-
-```python
-from genie_helper.client import get_synapse_client, list_release_files
-
+# List files in a release
 syn = get_synapse_client()
-files = list_release_files(syn, "19.0-public")
+files = genie_list_release_files(syn, "19.0-public")
 print(f"Found {len(files)} files")
+
+# Download a release
+genie_download_release(syn, "19.0-public")
+
+# Force re-download
+genie_download_release(syn, "19.0-public", ifcollision="overwrite.local")
 ```
 
-### Download a release
-
-Downloads all files for a release into `<GENIE_DATA_DIR>/<release_name>/`. Already-downloaded files are skipped by default.
+### GENIE BPC
 
 ```python
-from genie_helper.client import get_synapse_client, download_release
+from genie_helper.client import get_synapse_client, genie_bpc_list_releases, genie_bpc_list_release_files, genie_bpc_download_release
 
+# List available releases by cancer type (no auth needed)
+releases = genie_bpc_list_releases()
+# {'BrCa': ['1.0-public'], 'CRC': ['2.0-public'], 'NSCLC': ['2.0-public'], ...}
+
+# List files in a release
 syn = get_synapse_client()
-download_release(syn, "19.0-public")
+files = genie_bpc_list_release_files(syn, "NSCLC", "2.0-public")
+print(f"Found {len(files)} files")
+
+# Download a release
+genie_bpc_download_release(syn, "NSCLC", "2.0-public")
 ```
 
-To force re-download of existing files:
+## Updating the release lists
 
-```python
-download_release(syn, "19.0-public", ifcollision="overwrite.local")
-```
-
-## Updating the release list
-
-The available releases are stored in `src/genie_helper/releases.json`. To refresh this list from Synapse:
+Release metadata is stored in JSON config files. To refresh from Synapse:
 
 ```bash
-uv run python scripts/update_releases.py
+uv run python scripts/update_genie_releases.py
+uv run python scripts/update_genie_bpc_releases.py
 ```

@@ -1,4 +1,4 @@
-"""Fetch current public GENIE releases from Synapse and update releases.json."""
+"""Fetch current public GENIE releases from Synapse and update genie_releases.json."""
 
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from genie_helper.client import get_synapse_client
 
 
 DATA_RELEASES_FOLDER_ID = "syn7844529"
-RELEASES_JSON = Path(__file__).resolve().parent.parent / "src" / "genie_helper" / "releases.json"
+RELEASES_JSON = Path(__file__).resolve().parent.parent / "src" / "genie_helper" / "genie_releases.json"
 
 
 def main():
